@@ -1,393 +1,221 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>İrem Bekdemir</title>
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-color: #0b0f19;
-      --card-bg: rgba(15, 23, 42, 0.85);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #38bdf8;
-      --border: rgba(51, 65, 85, 0.8);
-      --tag-bg: #1e293b;
-      --tag-border: #334155;
-      --glow: rgba(56, 189, 248, 0.15);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-color);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem 1rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    #glitterCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-      background: #0b0f19;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 900px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .container {
-        grid-template-columns: 1fr 1fr;
-      }
-      .profile-card {
-        grid-column: span 2;
-      }
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px var(--glow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6), 0 0 20px var(--glow);
-    }
-
-    .profile-card {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .avatar {
-      width: 125px;
-      height: 125px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 1.2rem;
-      border: 3px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(56, 189, 248, 0.4);
-    }
-
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.25rem;
-      color: var(--text-main);
-    }
-
-    .subtitle {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .bio-container {
-      min-height: 48px;
-      max-width: 650px;
-      margin: 0 auto 1.5rem auto;
-    }
-
-    .bio {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-      display: inline;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1rem;
-      background-color: var(--accent-hover);
-      margin-left: 2px;
-      animation: blink 0.8s infinite;
-      vertical-align: middle;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1.25rem;
-      margin-top: 0.5rem;
-    }
-
-    .social-btn {
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: color 0.2s ease, transform 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px solid var(--border);
-    }
-
-    .social-btn:hover {
-      color: var(--accent-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      border-color: var(--accent-hover);
-    }
-
-    .dropdown-wrapper {
-      position: relative;
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      bottom: 3.2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(10px);
-      min-width: 180px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      z-index: 100;
-      overflow: hidden;
-      animation: popup 0.2s ease-out;
-    }
-
-    @keyframes popup {
-      from { opacity: 0; transform: translate(-50%, 8px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-
-    .dropdown-menu a {
-      color: var(--text-main);
-      padding: 10px 14px;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .dropdown-menu a:last-child {
-      border-bottom: none;
-    }
-
-    .dropdown-menu a:hover {
-      background: rgba(30, 41, 59, 0.9);
-      color: var(--accent-hover);
-    }
-
-    .show-dropdown {
-      display: block !important;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Icon library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <canvas id="glitterCanvas"></canvas>
+  <!-- Stars -->
+  <canvas id="stars" aria-hidden="true"></canvas>
 
-  <div class="container">
-    <div class="card profile-card">
-      <img src="profile.jpg" alt="İrem Bekdemir" class="avatar" onerror="this.src='https://via.placeholder.com/125/1e293b/94a3b8?text=İB'">
-      <h1>İrem Bekdemir</h1>
-      <p class="subtitle">AI Engineering & Robotics | Art & Literature</p>
+  <!-- Three-line menu button -->
+  <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div id="overlay"></div>
+
+  <!-- LEFT MENU -->
+  <aside id="drawer" inert>
+    <nav>
+      <a href="#home">Home / About</a>
+      <a href="#academic">Academic</a>
+      <a href="#art">Art</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="socials">
       
-      <div class="bio-container">
-        <span class="bio" id="typewriter"></span><span class="cursor"></span>
-      </div>
-
-      <div class="socials">
-        <!-- GitHub -->
-        <a href="https://github.com/irembekdemir" target="_blank" class="social-btn" aria-label="GitHub">
-          <i class="fa-brands fa-github"></i>
-        </a>
-        
-        <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/irembekdemir" target="_blank" class="social-btn" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin"></i>
-        </a>
-
-        <!-- Instagram -->
-        <div class="dropdown-wrapper">
-          <button class="social-btn" id="instaBtn" aria-label="Instagram Accounts">
-            <i class="fa-brands fa-instagram"></i>
-          </button>
-          <div class="dropdown-menu" id="instaDropdown">
-            <a href="https://instagram.com/luzzdelun" target="_blank">
-              <i class="fa-regular fa-user"></i> Personal Account
-            </a>
-            <a href="https://instagram.com/irmuse" target="_blank">
-              <i class="fa-solid fa-palette"></i> Art Account
-            </a>
-          </div>
-        </div>
-
-        <!-- Writings -->
-        <div class="dropdown-wrapper">
-          <button class="social-btn" id="penBtn" aria-label="Literary Works">
-            <i class="fa-solid fa-pen-nib"></i>
-          </button>
-          <div class="dropdown-menu" id="penDropdown">
-            <a href="https://www.togart.org" target="_blank">
-              <i class="fa-solid fa-feather"></i> togART
-            </a>
-            <a href="https://drive.google.com/file/d/1x1SDc6aQTl7SSVCv8yH0gdjEecLCCy_k/view" target="_blank">
-              <i class="fa-solid fa-book-open"></i> Sérendipité
-            </a>
-            <a href="https://karakiyisifanzin.blogspot.com" target="_blank">
-              <i class="fa-solid fa-scroll"></i> Fanzin Karakıyısı
-            </a>
-          </div>
-        </div>
-
-        <!-- VSCO -->
-        <a href="https://vsco.co/luzzdelun" target="_blank" class="social-btn" aria-label="VSCO">
-          <i class="fa-solid fa-camera"></i>
-        </a>
-
-        <!-- E-mail -->
-        <a href="mailto:irmbekdemir@gmail.com" class="social-btn" aria-label="Email">
-          <i class="fa-solid fa-envelope"></i>
-        </a>
-      </div>
+      <a href="mailto:irmbekdemir@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    
+      <a href="https://instagram.com/luzzdelun" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+     
+      <a href="https://vsco.co/luzzdelun" target="_blank" rel="noopener" aria-label="VSCO"><i class="vsco-icon"></i></a>
+      
+      <a href="https://github.com/irembekdemir" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      
+      <a href="https://linkedin.com/in/irembekdemir" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      
     </div>
-  </div>
+  </aside>
 
-  <script>
-    const textToType = "Hi! Welcome to my personal website. This place is a bit controversial, since it contains both my technical and artistic work. Which side you are looking for, links are provided below!";
-    let charIndex = 0;
-    const speed = 35;
+  <main>
 
-    function typeWriter() {
-      if (charIndex < textToType.length) {
-        document.getElementById("typewriter").innerHTML += textToType.charAt(charIndex);
-        charIndex++;
-        setTimeout(typeWriter, speed);
-      }
-    }
-    window.addEventListener('load', typeWriter);
+    <!-- ========== HOME PAGE ========== -->
+    <section id="home" class="page">
+      <div class="square">
+        <div class="photo">
+          <span>İB</span>
 
-    const canvas = document.getElementById('glitterCanvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-    const numStars = 100;
+          <img src="photo.jpg" alt="İrem Bekdemir" onerror="this.remove()">
+        </div>
+        <h1 class="signature">
+          <span class="ink">İrem Bekdemir</span>
+          <i class="fa-solid fa-pen-nib nib" aria-hidden="true"></i>
+        </h1>
+        <p class="subtitle">AI Engineering · Art</p>
+      </div>
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+      <div class="content">
+        <h2>About</h2>
+        <!-- ABOUT -->
+        <p>Hi! I'm an AI Engineering student at Hacettepe University, working at the intersection of computational neuroscience, autonomous systems, and artificial intelligence. Currently contrubuting to the CROssBARv2 project as an Undergraduate Researcher at HuBioDataLab, applying AI and machine learning to bioinformatics and biomedical data integration. Also, part of a team developing autonomous driving system for Formula Driverless competiton.Beyond AI, I'm drawn to creative arts, philosophy, and languages, which shape how I approach problems.I'm open to collaborations and research opportunities. </p>
+      </div>
+    </section>
 
-    for (let i = 0; i < numStars; i++) {
-      stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        radius: Math.random() * 1.8 + 0.4,
-        alpha: Math.random(),
-        speed: Math.random() * 0.02 + 0.005
-      });
-    }
+    <!-- ========== ACADEMIC ========== -->
+    <section id="academic" class="page content">
+      <h2>Academic</h2>
+      <!-- cv.pdf  -->
+      <a class="button" href="cv.pdf" target="_blank">View my CV</a>
 
-    function animateGlitter() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      <h3>Research</h3>
+      <article class="card">
+        <h4>Undergraduate Researcher · HUBioDataLab</h4>
+        <small>June 2026 – present</small>
+        <p>Contributing to the CROssBARv2 project: biomedical data integration, knowledge graphs, and Knowledge Graph-based RAG pipelines.</p>
+        <a href="https://hubiodatalab.github.io/" target="_blank" rel="noopener">Lab website ↗</a>
+        <a href="https://hubiodatalab.github.io/research/crossbarv2" target="_blank" rel="noopener">CROssBARv2 ↗</a>
+      </article>
+
+      <h3>Education</h3>
+      <article class="card">
+        <h4>Hacettepe University · Artificial Intelligence Engineering</h4>
+        <small>2025 – 2029 (expected)</small>
+      </article>
+      <article class="card">
+        <h4>Hacettepe University · Chemical Engineering</h4>
+        <small>2023 – 2025</small>
+      </article>
+
+      <h3>Neuroscience</h3>
+      <article class="card">
+        <h4>neuro-ai</h4>
+        
+        <p>My work at the intersection of neuroscience and artificial intelligence.</p>
+        <a href="https://github.com/irembekdemir/neuro-ai" target="_blank" rel="noopener">GitHub ↗</a>
+      </article>
+
+      <h3>Robotics and Other Active Projects</h3>
+      <article class="card">
+        <h4>Formula Student Driverless</h4>
+        <small>November 2026 – present</small>
+        <p>Software team member of the autonomous racing sub-team at Hacettepe Racing Club.</p>
+        
+        <a href="https://hacetteperacing.com" target="_blank" rel="noopener">Team website ↗</a> 
+      </article>
+      <article class="card">
+        <h4>ATLAS AMR · H-Mech</h4>
+        <small>October 2025 – October 2026</small>
+        <p>Industrial-grade autonomous guided vehicle for indoor logistics: A* path planning, ROS state machine and sensor fusion.</p>
+        <!-- FILL IN: project link
+        <a href="LINK" target="_blank" rel="noopener">Project ↗</a> -->
+      </article>
       
-      stars.forEach(star => {
-        star.alpha += star.speed;
-        if (star.alpha > 1 || star.alpha < 0) {
-          star.speed = -star.speed;
-        }
+      <article class="card">
+        <h4>crew-WELL · NASA Space Apps Challenge</h4>
+        <small>November 2026</small>
+        <p>A React and TypeScript web prototype built in a 36-hour hackathon, using NASA OSDR data.</p>
+        
+        <a href="https://github.com/irembekdemir/crewwell-prototype" target="_blank" rel="noopener">Project ↗</a>
+      </article>
 
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 232, 240, ${Math.abs(star.alpha)})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
-        ctx.fill();
-      });
+      <h3>Communities and Honours</h3>
+      <article class="card">
+        <p>Hacettepe AI Club: R&amp;D Department (2026 – present), Corporate Relations (2025 – 2026)</p>
+        <p>Hacettepe Translation Society: English Speaking Club moderator</p>
+        <p>Hacettepe French Culture Society: writer, poet, translator</p>
+        <p>Ankara High School 100th Anniversary Valedictorian (GPA 98.0/100)</p>
+        <p>Erasmus+ project "Domino Effect – New World", Turin (2022)</p>
+      </article>
 
-      requestAnimationFrame(animateGlitter);
-    }
-    animateGlitter();
+      <h3>Skills</h3>
+      <p>Python, C++, Java, SQL · Pandas, NumPy, scikit-learn, Matplotlib, RAG, Knowledge Graphs, Hugging Face, BioCypher · ROS/ROS2, Linux/Bash, Git/GitHub</p>
+      <p>Turkish (native) · English C1 · French B1</p>
+    </section>
 
-    const instaBtn = document.getElementById("instaBtn");
-    const instaDropdown = document.getElementById("instaDropdown");
-    const penBtn = document.getElementById("penBtn");
-    const penDropdown = document.getElementById("penDropdown");
+    <!-- ========== ART ========== -->
+    <section id="art" class="page content">
+      <h2>Art</h2>
+      <p>I am an artist and a musician. Actively, I write and translate in several magazines, and sing soprano in the Muammer Sun Youth Choir.</p>
+      <a href="https://www.muammersunkorosu.com" target="_blank" rel="noopener">Choir website ↗</a>
 
-    function closeAllDropdowns() {
-      document.querySelectorAll('.dropdown-menu').forEach(menu => {
-        menu.classList.remove('show-dropdown');
-      });
-    }
+      <h3>Published Works</h3>
+      
+      <article class="card">
+        <h4>Zamanın Biri Kayıp Üç Hali ("Three states of time, one is gone")</h4>
+        <small>Essay · Fanzin Karakıyısı · Februrary, 2026</small>
+        <a href="https://karakiyisifanzin.blogspot.com" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
 
-    instaBtn.addEventListener("click", function(e) {
-      e.stopPropagation();
-      const isOpen = instaDropdown.classList.contains("show-dropdown");
-      closeAllDropdowns();
-      if (!isOpen) instaDropdown.classList.add("show-dropdown");
-    });
+      <article class="card">
+        <h4>ta ki ruh denize girene kadar ("till the soul enters the sea" / "jusqu'à ce que l'âme entre dans la mer")</h4>
+        <small>Poem · Sérendipité · May, 2026 (Women's Day Edition)</small>
+        <a href="https://drive.google.com/drive/folders/1URUGsMjIg6DQ-CAd2XCvZRufOC4wZvuz?usp=sharing" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
 
-    penBtn.addEventListener("click", function(e) {
-      e.stopPropagation();
-      const isOpen = penDropdown.classList.contains("show-dropdown");
-      closeAllDropdowns();
-      if (!isOpen) penDropdown.classList.add("show-dropdown");
-    });
+      <article class="card">
+        <h4>Ruhumdaki Kat İzleri</h4>
+        <small>Poem · togART · June, 2026 (Krizalit)</small>
+        <a href="https://www.togart.org/magazine/d82a472f-30e5-455e-a94d-ca3b35b2273b" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
 
-    window.addEventListener("click", closeAllDropdowns);
-  </script>
+       <article class="card">
+        <h4>Yaşanmışlıklar ve Kırışıklıklar</h4>
+        <small>Poem · togART · June, 2026 (Krizalit)</small>
+        <a href="https://www.togart.org/magazine/d82a472f-30e5-455e-a94d-ca3b35b2273b" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
+
+      <article class="card">
+        <h4>Soytarı'nın Kabuğu</h4>
+        <small>Poem · Fanzin Karakıyısı · June, 2026</small>
+        <a href="https://karakiyisifanzin.blogspot.com" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
+
+      <article class="card">
+        <h4>Deniz Kenarı</h4>
+        <small>Poem · togART · August, 2026 (İz)</small>
+        <a href="https://www.togart.org/magazine/12e9dae8-b9fd-4dec-9e6f-4e9aaeb1bfbe" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
+
+      <article class="card">
+        <h4>Çöp Adamın Arayışı</h4>
+        <small>Poem · togART · August, 2026 (İz)</small>
+        <a href="https://www.togart.org/magazine/12e9dae8-b9fd-4dec-9e6f-4e9aaeb1bfbe" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
+
+      <article class="card">
+        <h4>hell'oween</h4>
+        <small>Poem · Sérendipité · December, 2026 (Helloween Edition)</small>
+        <a href="https://drive.google.com/file/d/1qxPNOffFHnSGZtkofAYOuwSZZ6G5oMm1/view?fbclid=PAb21jcAWI6pxleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1hmDhS_GF77aTMnAGsydq_ukZtDMDAA9GG3aSkGahxfFys7ONp0w1v6N_GD_aem_KbFFmanfRZ-ArGQ7yegE3A" target="_blank" rel="noopener">Read here! ↗</a>
+      </article>
+
+      <!-- LATER: to share new works directly on the site, remove the comment marks
+      <h3>New Works</h3>
+      <article class="card">
+        <h4>Title</h4>
+        <p class="poem">Your text here.</p>
+      </article>
+      -->
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="page content">
+      <h2>Contact</h2>
+      <p>Ankara, Türkiye</p>
+      <p><a href="mailto:irmbekdemir@gmail.com">irmbekdemir@gmail.com</a></p>
+      <p><a href="https://linkedin.com/in/irembekdemir" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      <p><a href="https://github.com/irembekdemir" target="_blank" rel="noopener">GitHub ↗</a></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
